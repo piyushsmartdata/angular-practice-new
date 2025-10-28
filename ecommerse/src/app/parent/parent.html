@@ -1,0 +1,14 @@
+<p>parent works!</p>
+@for(student of students; track student){
+    <div>
+        <p>{{student.name}}-{{student.age}}</p>
+        <button (click)="onChange(student)">Click Me</button>
+    </div>
+}
+
+@for(student of students; track student){
+    <div>
+        <p>{{student.name}}-{{student.age}}</p>
+        <button (click)="onChangepara(student)">Click Me</button>
+    </div>
+}

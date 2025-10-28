@@ -1,0 +1,31 @@
+<div class="container mt-4">
+    <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+       
+        <tr *ngFor="let user of userData">
+            <td>{{user.id}}</td>
+            <td>{{user.firstName}}</td>
+            <td>{{user.lastName}}</td>
+            <td>{{user.email}}</td>
+        </tr>
+     
+    </tbody>
+</table>
+
+</div>
+
+<div>
+    <mat-paginator [length]="30"
+              [pageSize]="5"
+              [pageSizeOptions]="[5, 10]"
+              aria-label="Select page">
+    </mat-paginator>
+</div>

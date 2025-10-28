@@ -1,0 +1,89 @@
+<!-- One Way Data Binding {{Interpolation}} -->
+
+<table class="table table-bordered border-danger">
+  <thead>
+    <tr>
+      <th>EmpId</th>
+      <th>Name</th>
+      <th>Founder</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of userData; track user) {
+    <tr>
+      <td>{{ user.id }}</td>
+      <td>{{ user.name }}</td>
+      <td>{{ user.founder }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<!-- Property Data Binding -->
+
+<div class="card" style="width: 18rem">
+  <img [src]="imageUrl" class="card-img-top" alt="..." />
+  <div class="card-body">
+    <h5 class="card-title">Card title</h5>
+    <p class="card-text">
+      Some quick example text to build on the card title and make up the bulk of the card’s content.
+    </p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+
+<!-- Let's try to practice the forms -->
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label for="name">Name:</label>
+    <input type="text" formControlName="name" />
+    @if( f['name'].touched && f['name'].invalid ){
+        <div class="alert alert-danger">
+         @if(f['name'].errors && f['name'].errors['required']){
+            Name is Required
+         }
+         @else if(f['name'].errors && f['name'].errors['minlength']){
+            At least name should be of 5 character
+         }
+        </div>
+    }
+  </div>
+
+  <div>
+    <label for="email">Email:</label>
+    <input type="email" id="email" formControlName="email" />
+    <div class="alert alert-danger">
+        @if(f['email'].touched && f['email'].invalid){
+            @if(f['email'].errors && f['email'].errors['required']){
+                Email is Required!
+            }
+            @else if(f['email'].errors && f['email'].errors['email']){
+                Email is Invalid!
+            }
+        }
+    </div>
+
+    <div>
+      <button (click)="grade(1)">1</button>
+        <button (click)="grade(2)">2</button>
+          <button (click)="grade(3)">3</button>
+    </div>
+    <div>
+      @switch (no) {
+        @case (1) {
+          <p>First Grade</p>
+        }
+        @case(2){
+          <p>Second Grade</p>
+        }
+        @case(3){
+          <p>Third Grade</p>
+        }
+      }
+      
+    </div>
+  </div>
+
+  <button type="submit">Submit</button>
+</form>

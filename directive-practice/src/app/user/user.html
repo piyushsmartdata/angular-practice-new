@@ -1,0 +1,41 @@
+<div>
+  <button (click)="onClickLogIn()">Log In</button>
+  <button (click)="onClickLogOut()">Log Out</button>
+</div>
+
+<div>
+  <p class="text-success">Hello</p>
+</div>
+
+<!-- ngfor Directive -->
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Emp Id</th>
+      <th>UserName</th>
+      <th>Age</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of userData; track user) {
+      <tr>
+        <td>{{ user.empId }}</td>
+        <td>{{ user.userName }}</td>
+        <td>{{ user.age }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+
+<!-- ngClass Diective -->
+
+<div>
+  <button (click)="changeColor()">Click Me</button>
+  <h1 [class]="{ 'text-success': isGreen, 'text-danger': !isGreen }">Hello my color is ...</h1>
+</div>
+
+<app-practice></app-practice>
+
+
+

@@ -1,0 +1,29 @@
+.navigation-bar{
+    background-color: aquamarine;
+    padding: 10px;
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    border:1px solid black;
+}
+
+.container{
+    border:1px solid black;
+    margin-top: 10px;
+}
+
+.container > h1{
+    margin-left: 1%;
+}
+
+.hero-image{
+    margin-left: 20%;
+}
+.hero-image > img{
+    width: 70%;
+    object-fit: cover;
+}
+h1{
+    text-align: center;
+}
+

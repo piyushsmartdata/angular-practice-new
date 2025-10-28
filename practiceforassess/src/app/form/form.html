@@ -1,0 +1,13 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" formControlName="name">
+        @if(userForm.get('name')?.invalid && userForm.get('name')?.touched){
+            @if(userForm.get('name')?.errors?.['required']){
+                FirstName is Required
+            }
+        }
+    </div>
+
+    <button>Submit</button>
+</form>

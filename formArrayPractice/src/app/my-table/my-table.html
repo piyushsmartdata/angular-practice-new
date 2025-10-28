@@ -1,0 +1,18 @@
+<label>Search</label>
+<input type="text" placeholder="Enter your search query" [(ngModel)]="searchtxt">
+<table class="table table-bordered">
+    <thead>
+       <tr>
+         <td>Name</td>
+         <td>Email</td>
+       </tr>
+    </thead>
+    <tbody>
+        @for(student of students | customPipe: searchtxt; track student){
+            <tr>
+                <td>{{student.name}}</td>
+                <td>{{student.email}}</td>
+            </tr>
+        }
+    </tbody>
+</table>

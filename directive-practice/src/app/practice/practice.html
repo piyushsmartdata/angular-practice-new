@@ -1,0 +1,18 @@
+<!-- Let's try to write the switch case -->
+<button class="btn btn-primary m-1" (click)="onChange(1)">First</button>
+<button class="btn btn-secondary m-1" (click)="onChange(2)">Second</button>
+<button class="btn btn-success m-1" (click)="onChange(3)">Third</button>
+@switch (grade) {
+    @case(1){
+        <p>First Grade</p>
+    }
+    @case(2){
+        <p>Second Grade</p>
+    }
+    @case(3){
+        <p>Third Grade</p>
+    }
+    @default {
+        <p>Grade is not found!</p>
+    }
+}

@@ -1,0 +1,53 @@
+<div class="navigation-bar">
+  <div>
+    <button routerLink="/dashboard">Dashboard</button>
+  </div>
+  <div>
+    <button routerLink="/about">About</button>
+  </div>
+  <div>
+    <button routerLink="/contact">Contact</button>
+  </div>
+</div>
+
+<div class="contact-container">
+  <h1>Contact Us Section</h1>
+</div>
+
+<div class="form-layout">
+  <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+    <label for="name">Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Enter your name"
+      required
+      [(ngModel)]="user.name"
+    />
+
+    <label for="email">Email</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="Enter your email"
+      required
+      email
+      [(ngModel)]="user.email"
+    />
+
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="Enter your password"
+      required
+      minlength="6"
+      [(ngModel)]="user.password"
+    />
+
+    <button type="submit" [disabled]="userForm.invalid">Submit</button>
+  </form>
+</div>

@@ -1,0 +1,9 @@
+<app-c2
+*ngFor="let iteam of array1"
+[dataPass] = "iteam"
+(selectedData)="onSelectedItem($event)"
+>
+</app-c2>
+<div *ngIf="selectedIteam">
+    Your sectedData : {{selectedIteam | uppercase}}
+</div>

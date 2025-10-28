@@ -1,0 +1,21 @@
+<h2>Animal</h2>
+<!-- <nav>
+  <a [routerLink]="['dog']" [queryParams]="{ name: 'Bob' , breed:'German Shephard'}">Dog</a>
+  <br>
+  <a [routerLink]="['cat',1]">Cat</a>
+</nav> -->
+<div *ngFor="let item of array">
+  Your Selected Data : {{item.name}}
+  <button (click)="onSelectedIteam(item)">Click</button>
+</div>
+
+<div>
+  <h1>
+    {{msg}}
+  </h1>
+</div>
+<app-cat (childEvent)="msg=$event"></app-cat>
+
+<router-outlet></router-outlet>
+
+

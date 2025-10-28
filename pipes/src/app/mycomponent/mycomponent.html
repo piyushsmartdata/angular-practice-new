@@ -1,0 +1,11 @@
+<p>{{description |lowercase}}</p>
+<p>{{description |uppercase}}</p>
+<p>{{description |titlecase}}</p>
+<p>{{data.firstName| customPipe:data.lastName }}</p>
+
+@for(user of userData; track user;){
+    <p>{{user.name}}</p>
+    <p>{{user.email}}</p>
+    <p>{{user.dob}}</p>
+}
+
